@@ -1,0 +1,12 @@
+yt-dlp.exe
+ffmpeg*/
+ffmpeg.exe
+ffprobe.exe
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+downloads/
+*.log
+.DS_Store
+Thumbs.db
