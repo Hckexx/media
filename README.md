@@ -16,10 +16,11 @@ irm https://raw.githubusercontent.com/Hckexx/media/main/install.ps1 | iex
 ```
 
 3. Wait while it downloads the app and prepares Python, yt-dlp and FFmpeg. If Python is missing, the setup may ask permission to install Python 3.12 using `winget`.
-4. When setup finishes, My Video Saver launches and opens **http://127.0.0.1:8765** in your browser.
-5. Paste a supported video URL, press **Fetch**, choose video or audio and your preferred quality/format, then press **Download**.
+4. The installer creates **My Video Saver** shortcuts on your Desktop and in the Windows Start Menu.
+5. My Video Saver launches and opens **http://127.0.0.1:8765** in your browser.
+6. Paste a supported video URL, press **Fetch**, choose video or audio and your preferred quality/format, then press **Download**.
 
-**Important:** Keep the PowerShell window open while using the app. Close it when you are finished. Your downloads are saved to **%USERPROFILE%\\Downloads\\MyVideoSaver**. The app is installed under **%LOCALAPPDATA%\\Programs\\MyVideoSaver**.
+**For next time:** You do not need to paste the PowerShell command again. Double-click **My Video Saver** on your Desktop, or search for **My Video Saver** in the Windows Start Menu. That shortcut starts the already-installed app. Keep the terminal window it opens running while you use the app, and close it when finished. Your downloads are saved to **%USERPROFILE%\\Downloads\\MyVideoSaver**. The app is installed under **%LOCALAPPDATA%\\Programs\\MyVideoSaver**.
 
 The command downloads and runs the installer script directly from this repository. It does not require Git or a manual ZIP extraction. It needs an internet connection on first setup; FFmpeg is a one-time download of roughly 100 MB.
 
