@@ -3,6 +3,7 @@ setlocal
 cd /d "%~dp0"
 title My Video Saver
 
+REM First-run setup installs or locates Python, yt-dlp and FFmpeg.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0setup.ps1"
 if errorlevel 1 (
   echo.
@@ -13,12 +14,18 @@ if errorlevel 1 (
 
 set "PYTHON_EXE="
 where py.exe >nul 2>nul && set "PYTHON_EXE=py.exe"
-if not defined PYTHON_EXE (
-  where python.exe >nul 2>nul && set "PYTHON_EXE=python.exe"
-)
+
+REM Prefer a real per-user Python install over the Microsoft Store execution alias.
 if not defined PYTHON_EXE (
   for /d %%D in ("%LOCALAPPDATA%\Programs\Python\Python3*") do (
     if exist "%%~fD\python.exe" set "PYTHON_EXE=%%~fD\python.exe"
+  )
+)
+
+if not defined PYTHON_EXE (
+  for /f "delims=" %%P in ('where python.exe 2^>nul') do (
+    echo %%P | findstr /i "\WindowsApps\" >nul
+    if errorlevel 1 if not defined PYTHON_EXE set "PYTHON_EXE=%%P"
   )
 )
 
