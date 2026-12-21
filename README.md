@@ -4,20 +4,28 @@ A Windows-first local app with a neon cyberpunk browser interface for saving vid
 
 > **Use responsibly:** download only content you own, created yourself, or have permission to save. Respect copyright, privacy, platform terms, and local laws. This app does not bypass DRM, paywalls, or access controls.
 
-## Quick start
+## Quick start (recommended)
 
-**Windows 10/11**
+**Windows 10/11: one paste, then wait.**
 
-1. Open the repository and choose **Code → Download ZIP**.
-2. Extract the ZIP to a normal folder (not inside the ZIP preview).
-3. Open the extracted `media-main` folder.
-4. Double-click **`start.bat`**.
-5. On first launch, the setup checks for Python 3.10+. If it is missing and `winget` is available, it offers to install Python 3.12.
-6. Setup downloads the current yt-dlp Windows executable and an FFmpeg essentials build. FFmpeg is a one-time download of roughly 100 MB.
-7. The browser opens the local app at **http://127.0.0.1:8765**.
-8. Paste a supported URL, press **Fetch**, choose video or audio, quality and format, then press **Download**.
+1. Open **Windows PowerShell** or **Terminal**.
+2. Copy this entire line, paste it, and press **Enter**:
 
-No pip packages are required. The app uses Python's standard library. Keep `app.py`, `index.html`, `start.bat`, and `setup.ps1` in the same folder.
+```powershell
+irm https://raw.githubusercontent.com/Hckexx/media/main/install.ps1 | iex
+```
+
+3. Wait while it downloads the app and prepares Python, yt-dlp and FFmpeg. If Python is missing, the setup may ask permission to install Python 3.12 using `winget`.
+4. When setup finishes, My Video Saver launches and opens **http://127.0.0.1:8765** in your browser.
+5. Paste a supported video URL, press **Fetch**, choose video or audio and your preferred quality/format, then press **Download**.
+
+**Important:** Keep the PowerShell window open while using the app. Close it when you are finished. Your downloads are saved to **%USERPROFILE%\\Downloads\\MyVideoSaver**. The app is installed under **%LOCALAPPDATA%\\Programs\\MyVideoSaver**.
+
+The command downloads and runs the installer script directly from this repository. It does not require Git or a manual ZIP extraction. It needs an internet connection on first setup; FFmpeg is a one-time download of roughly 100 MB.
+
+### Alternative: manual setup
+
+If you prefer not to run the one-line installer, use **Code → Download ZIP**, extract the archive, open the extracted folder, and double-click `start.bat`. The launcher performs the same dependency setup and starts the app.
 
 ## What it includes
 
