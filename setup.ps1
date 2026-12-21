@@ -8,11 +8,14 @@ function Find-Python {
             if ($LASTEXITCODE -eq 0) { return 'py.exe' }
         } catch {}
     }
-    if (Get-Command python.exe -ErrorAction SilentlyContinue) {
-        try {
-            & python.exe -c "import sys; raise SystemExit(0 if sys.version_info >= (3,10) else 1)" 2>$null
-            if ($LASTEXITCODE -eq 0) { return 'python.exe' }
-        } catch {}
+    $wherePython = & where.exe python.exe 2>$null
+    foreach ($candidate in $wherePython) {
+        if ($candidate -notmatch '\\WindowsApps\\' -and (Test-Path $candidate)) {
+            try {
+                & $candidate -c "import sys; raise SystemExit(0 if sys.version_info >= (3,10) else 1)" 2>$null
+                if ($LASTEXITCODE -eq 0) { return $candidate }
+            } catch {}
+        }
     }
     $base = Join-Path $env:LOCALAPPDATA 'Programs\Python'
     if (Test-Path $base) {
