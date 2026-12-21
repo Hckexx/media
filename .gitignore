@@ -1,0 +1,17 @@
+# Local runtime dependencies (download separately)
+yt-dlp.exe
+ffmpeg*/
+ffmpeg.exe
+ffprobe.exe
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local output and logs
+downloads/
+*.log
+.DS_Store
+Thumbs.db
