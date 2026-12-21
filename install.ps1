@@ -52,6 +52,22 @@ try {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $InstallDir 'setup.ps1')
     if ($LASTEXITCODE -ne 0) { throw 'The dependency setup did not finish successfully.' }
 
+    # Create shortcuts so the user can launch the app again without reinstalling.
+    $WshShell = New-Object -ComObject WScript.Shell
+    $DesktopShortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) 'My Video Saver.lnk'
+    $StartMenuDir = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\My Video Saver'
+    New-Item -ItemType Directory -Path $StartMenuDir -Force | Out-Null
+
+    foreach ($ShortcutPath in @($DesktopShortcut, (Join-Path $StartMenuDir 'My Video Saver.lnk'))) {
+        $Shortcut = $WshShell.CreateShortcut($ShortcutPath)
+        $Shortcut.TargetPath = Join-Path $InstallDir 'start.bat'
+        $Shortcut.WorkingDirectory = $InstallDir
+        $Shortcut.Description = 'Launch My Video Saver'
+        $Shortcut.IconLocation = "$env:SystemRoot\System32\shell32.dll,165"
+        $Shortcut.Save()
+    }
+    Write-Host 'Desktop and Start Menu shortcuts created.' -ForegroundColor Green
+
     $Python = Find-MyVideoSaverPython
     if (-not $Python) { throw 'Python 3.10+ is still unavailable. Install it from https://www.python.org/downloads/windows/ and rerun the command.' }
 
